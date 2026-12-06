@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d" preserveAspectRatio="xMidYMid meet">
+  <title id="t">Aegis64 — x86-64 code virtualization for Windows PE</title>
+  <desc id="d">A before/after illustration. On the left, five lines of native x86-64 assembly. On the right, the same region as opaque hex bytecode inside a .aegis PE section. A central arrow labelled VIRTUALIZE separates the two.</desc>
+
+  <defs>
+    <pattern id="aegis-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#141c33" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="520" rx="18" fill="#0b1020"/>
+  <rect x="0" y="0" width="1200" height="520" rx="18" fill="url(#aegis-grid)" opacity="0.5"/>
+
+  <!-- Shield mark -->
+  <g transform="translate(78 80)">
+    <path d="M 0 -36 L 30 -22 L 30 14 Q 30 34 0 46 Q -30 34 -30 14 L -30 -22 Z"
+          fill="none" stroke="#5eead4" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M -14 -10 L 14 -10 M -14 4 L 14 4 M -10 18 L 10 18"
+          stroke="#5eead4" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Wordmark + tagline -->
+  <text x="138" y="92"
+        font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        font-size="68" font-weight="800" fill="#e2e8f0" letter-spacing="-1.5">AEGIS64</text>
+  <text x="142" y="128"
+        font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        font-size="24" font-weight="500" fill="#94a3b8">x86-64 code virtualization for Windows PE</text>
+
+  <!-- Status tag, top right -->
+  <text x="1140" y="78" text-anchor="end"
+        font-family="ui-sans-serif, system-ui, sans-serif"
+        font-size="18" font-weight="700" fill="#64748b" letter-spacing="4">PROOF OF CONCEPT</text>
+  <line x1="950" y1="92" x2="1140" y2="92" stroke="#1e293b" stroke-width="1"/>
+  <text x="1140" y="118" text-anchor="end"
+        font-family="ui-sans-serif, system-ui, sans-serif"
+        font-size="18" fill="#64748b">LIEF · Capstone · NASM</text>
+
+  <!-- Divider -->
+  <line x1="60" y1="178" x2="1140" y2="178" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- LEFT PANEL: Native x86-64 -->
+  <g transform="translate(60 222)">
+    <text x="0" y="0"
+          font-family="ui-sans-serif, system-ui, sans-serif"
+          font-size="20" font-weight="700" fill="#94a3b8" letter-spacing="3">NATIVE X86-64</text>
+    <g font-family="ui-monospace, 'SF Mono', Consolas, 'Courier New', monospace" font-size="22">
+      <text x="0"   y="46" fill="#64748b">401023:</text>
+      <text x="108" y="46" fill="#93c5fd">mov</text>
+      <text x="166" y="46" fill="#e2e8f0">rax, rcx</text>
+
+      <text x="0"   y="84" fill="#64748b">401026:</text>
+      <text x="108" y="84" fill="#93c5fd">add</text>
+      <text x="166" y="84" fill="#e2e8f0">rax, rdx</text>
+
+      <text x="0"   y="122" fill="#64748b">401029:</text>
+      <text x="108" y="122" fill="#93c5fd">xor</text>
+      <text x="166" y="122" fill="#e2e8f0">rax, 0x1337</text>
+
+      <text x="0"   y="160" fill="#64748b">40102f:</text>
+      <text x="108" y="160" fill="#93c5fd">imul</text>
+      <text x="166" y="160" fill="#e2e8f0">rax, 7</text>
+
+      <text x="0"   y="198" fill="#64748b">401033:</text>
+      <text x="108" y="198" fill="#93c5fd">ret</text>
+    </g>
+    <line x1="-20" y1="-16" x2="-20" y2="214" stroke="#5eead4" stroke-width="2" opacity="0.5"/>
+  </g>
+
+  <!-- CENTER: arrow + VIRTUALIZE label -->
+  <g transform="translate(548 330)">
+    <text x="52" y="-38" text-anchor="middle"
+          font-family="ui-sans-serif, system-ui, sans-serif"
+          font-size="18" font-weight="700" fill="#5eead4" letter-spacing="4">VIRTUALIZE</text>
+    <line x1="0" y1="0" x2="104" y2="0" stroke="#5eead4" stroke-width="3"/>
+    <path d="M 104 0 L 92 -11 M 104 0 L 92 11"
+          stroke="#5eead4" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <text x="52" y="36" text-anchor="middle"
+          font-family="ui-monospace, 'SF Mono', Consolas, monospace"
+          font-size="18" fill="#64748b">Aegis64.exe target.exe</text>
+  </g>
+
+  <!-- RIGHT PANEL: .aegis bytecode -->
+  <g transform="translate(696 222)">
+    <text x="0" y="0"
+          font-family="ui-sans-serif, system-ui, sans-serif"
+          font-size="20" font-weight="700" fill="#5eead4" letter-spacing="3">.AEGIS BYTECODE</text>
+    <g font-family="ui-monospace, 'SF Mono', Consolas, 'Courier New', monospace" font-size="22">
+      <text x="0"   y="46" fill="#64748b">+0000:</text>
+      <text x="96"  y="46" fill="#5eead4">7A 3F 02 00 01 B1 02 7F</text>
+
+      <text x="0"   y="84" fill="#64748b">+0008:</text>
+      <text x="96"  y="84" fill="#5eead4">C4 A5 13 37 00 00 E2 18</text>
+
+      <text x="0"   y="122" fill="#64748b">+0010:</text>
+      <text x="96"  y="122" fill="#5eead4">9F 1C 07 00 00 00 00 3B</text>
+
+      <text x="0"   y="160" fill="#64748b">+0018:</text>
+      <text x="96"  y="160" fill="#5eead4">A2 44 00 FF 00 00 6D 2A</text>
+
+      <text x="0"   y="198" fill="#64748b">+0020:</text>
+      <text x="96"  y="198" fill="#5eead4">E9 00</text>
+      <text x="166" y="198" fill="#64748b">// VM_RET</text>
+    </g>
+    <line x1="440" y1="-16" x2="440" y2="214" stroke="#5eead4" stroke-width="2" opacity="0.5"/>
+  </g>
+
+  <!-- Bottom caption -->
+  <text x="600" y="488" text-anchor="middle"
+        font-family="ui-sans-serif, system-ui, sans-serif"
+        font-size="18" fill="#64748b">
+    Marked blocks are lifted into a custom instruction set and executed by an embedded stack-based VM.
+  </text>
+</svg>

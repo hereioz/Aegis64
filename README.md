@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/aegis64-hero.svg" alt="Aegis64 — x86-64 code virtualization for Windows PE" width="100%">
+  <img src="assets/hero.svg" alt="Aegis64 — x86-64 code virtualization for Windows PE" width="100%">
 </div>
 
 <p align="center">
